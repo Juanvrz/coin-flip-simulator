@@ -1,0 +1,25 @@
+# Coin Flip Streak Simulator
+
+A simple Python simulator inspired by the viral "11 flips to a million" post on Twitter/X.
+
+The post claims that by doubling your bet each time you win a coin flip, 11 consecutive wins would turn $500 into $1,024,000. This simulator runs thousands of iterations to show what actually happens in practice.
+
+## What it does
+
+- Simulates flipping a coin until getting 11 consecutive results
+- Tracks how many times the streak resets before completing
+- Calculates the average loss, fastest and slowest completion across all simulations
+
+## Results
+
+After 10,000 simulations, the average loss before completing the streak is around **$500,000** — meaning you are statistically more likely to go broke than become a millionaire.
+
+## How to run
+
+```bash
+python coinflip.py
+```
+
+## Requirements
+
+No external libraries needed. Just Python 3.
