@@ -28,11 +28,11 @@ def simulate():
 simulations = 10000
 min_flips, min_resets = simulate()
 max_flips, max_resets = min_flips, min_resets
-total_lost = min_resets * 500
+total_lost = (min_flips - 11 - min_resets) * 500
 
 for i in range(1, simulations):
     total_flips, resets = simulate()
-    total_lost += resets * 500
+    total_lost += (total_flips - 11 - resets) * 500
 
     if total_flips < min_flips:
         min_flips = total_flips
@@ -48,5 +48,5 @@ average_loss = total_lost / simulations
 
 print(f"\nSimulations: {simulations}")
 print(f"Average loss: {average_loss:,.0f}$ before winning a million dollars")
-print(f"Fastest completion: {min_flips} flips, which would have meant a loss of {min_resets * 500:,.0f}$ before winning a million dollars")
-print(f"Slowest completion: {max_flips} flips, which would have meant a loss of {max_resets * 500:,.0f}$ before winning a million dollars")
+print(f"Fastest completion: {min_flips} flips, which would have meant a loss of {(min_flips - 11 - min_resets) * 500:,.0f}$ before winning a million dollars")
+print(f"Slowest completion: {max_flips} flips, which would have meant a loss of {(max_flips - 11 - max_resets) * 500:,.0f}$ before winning a million dollars")
